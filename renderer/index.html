@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>BlockForge Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+      <span class="logo-text">BlockForge</span>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="play"><svg viewBox="0 0 24 24" class="fill"><polygon points="6 3 20 12 6 21 6 3"/></svg>Play</button>
+      <button class="tab" data-tab="profiles"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Profiles</button>
+      <button class="tab" data-tab="accounts"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Accounts</button>
+      <button class="tab" data-tab="log"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Game log</button>
+    </nav>
+    <div class="chip">
+      <span class="avatar" id="who-av">?</span>
+      <span class="chip-meta"><b id="who-name">No account</b><small id="who-type">Add one in Accounts</small></span>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PLAY -->
+    <section id="tab-play" class="panel active">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Ready to play</h1>
+
+      <div class="hero">
+        <div class="hero-text">
+          <span class="badge" id="hero-badge">Latest release</span>
+          <h2 id="hero-title">Minecraft</h2>
+          <p id="hero-summary"></p>
+        </div>
+        <button id="btn-play" class="play-btn"><svg viewBox="0 0 24 24" class="fill"><polygon points="6 3 20 12 6 21 6 3"/></svg>PLAY</button>
+      </div>
+
+      <div class="row-fields">
+        <div class="field grow">
+          <label>Profile</label>
+          <select id="play-profile"></select>
+        </div>
+        <button id="btn-folder" class="btn ghost">Open game folder</button>
+        <button id="btn-stop" class="btn danger hidden">Stop game</button>
+      </div>
+
+      <div class="card status-card">
+        <div class="status-head"><b id="status">Idle</b><span id="status-count" class="muted"></span></div>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <p class="muted" id="status-hint">First launch downloads Minecraft and Java. This only happens once.</p>
+      </div>
+    </section>
+
+    <!-- PROFILES -->
+    <section id="tab-profiles" class="panel">
+      <p class="eyebrow">MANAGE</p>
+      <h1>Profiles</h1>
+      <div class="split">
+        <div class="card list" id="profile-list"></div>
+        <div class="card form">
+          <h3 id="pf-title">New profile</h3>
+          <div class="field"><label>Name</label><input id="pf-name" maxlength="40"></div>
+          <div class="grid2">
+            <div class="field">
+              <label>Minecraft version</label>
+              <select id="pf-version"></select>
+              <label class="check"><input type="checkbox" id="pf-snap"> Show snapshots</label>
+            </div>
+            <div class="field">
+              <label>Mod loader</label>
+              <select id="pf-loader">
+                <option value="vanilla">Vanilla</option>
+                <option value="fabric">Fabric</option>
+                <option value="forge">Forge (1.13+)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="between">Memory <b id="pf-ram-label" class="accent-text"></b></label>
+            <input type="range" id="pf-ram" min="1024" max="16384" step="512">
+          </div>
+          <div class="field"><label>Extra JVM arguments</label><input id="pf-jvm" placeholder="-XX:+UseG1GC"></div>
+          <div class="field"><label>Custom Java path</label><input id="pf-java" placeholder="Leave blank to download automatically"></div>
+          <div class="actions">
+            <button id="pf-save" class="btn primary">Save profile</button>
+            <button id="pf-delete" class="btn danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section id="tab-accounts" class="panel">
+      <p class="eyebrow">SIGN IN</p>
+      <h1>Accounts</h1>
+      <div class="split">
+        <div class="card list" id="account-list"></div>
+        <div class="card form">
+          <h3>Add account</h3>
+          <button id="acc-ms" class="btn ms">Sign in with Microsoft</button>
+          <p class="muted">Required for online servers. Needs a Minecraft Java license.</p>
+          <div class="or"><span>OR</span></div>
+          <div class="field"><label>Offline username</label><input id="acc-name" maxlength="16" placeholder="Steve"></div>
+          <div class="actions"><button id="acc-offline" class="btn ghost">Add offline account</button></div>
+          <p class="muted">Offline accounts work in singleplayer and offline-mode servers only.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOG -->
+    <section id="tab-log" class="panel">
+      <p class="eyebrow">DIAGNOSTICS</p>
+      <h1>Game log</h1>
+      <pre id="log" class="card"></pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
