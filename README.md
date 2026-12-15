@@ -1,4 +1,4 @@
-# BlockForge Launcher
+# Arch Launcher
 
 An Electron Minecraft: Java Edition launcher for Windows, macOS and Linux.
 
